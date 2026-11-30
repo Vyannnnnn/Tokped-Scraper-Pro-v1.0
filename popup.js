@@ -1,6 +1,5 @@
 const LICENSE_API_URL =
-  "https://script.google.com/macros/s/AKfycbw3mlBA3hpE5HzlDWO4Xy1mVA4sdeR0pO8bAhhvYMQz6zxFXJWoMziHw0wJh--K4YgC/exec";
-
+  "https://script.google.com/macros/s/AKfycbykxJeTDILYvu5CXxx9Pg86iby6Xfeo5hqmuU6m4oQdIp3JjTPpx7I41p-dcJhuBQDwMw/exec";
 document.addEventListener("DOMContentLoaded", async () => {
   const licenseView = document.getElementById("licenseView");
   const appView = document.getElementById("appView");
