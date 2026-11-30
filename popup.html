@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokped Scraper</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="header">
+        <h3>Tokped Scraper</h3>
+        <span class="badge">v1.1 PRO</span>
+    </div>
+
+    <!-- LAYAR AKTIVASI LISENSI -->
+    <div id="licenseView">
+        <div class="control-group">
+            <div class="label-title">Aktivasi Lisensi Produk:</div>
+            <input type="text" id="licenseInput" placeholder="Masukkan kode (cth: TOKPED-PRO-001)">
+        </div>
+        <button id="activateBtn">Aktifkan Ekstensi</button>
+        <div id="licenseStatus" class="status-text">Masukkan kode lisensi yang kamu dapatkan saat pembelian.</div>
+    </div>
+
+    <!-- LAYAR UTAMA SCRAPER (TERKUNCI SEBELUM AKTIVASI) -->
+    <div id="appView" class="hidden">
+        <div class="control-group">
+            <div class="label-title">Target Jumlah Produk:</div>
+            <select id="targetCount">
+                <option value="50">50 Produk (Cepat)</option>
+                <option value="100" selected>100 Produk (Rekomendasi)</option>
+                <option value="200">200 Produk (Riset Mendalam)</option>
+                <option value="0">Hanya yang tampil di layar (Tanpa scroll)</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <div class="label-title">Format Pemisah Kolom Excel:</div>
+            <select id="delimiter">
+                <option value=";">Titik Koma ( ; ) - Excel Indonesia</option>
+                <option value=",">Koma ( , ) - Google Sheets / Excel US</option>
+            </select>
+        </div>
+
+        <button id="scrapeBtn">Mulai Scrape & Download CSV</button>
+        <div id="status" class="status-text">Buka halaman pencarian atau halaman toko Tokopedia lalu klik tombol di
+            atas.</div>
+
+        <details>
+            <summary>Cara Pakai & Troubleshooting</summary>
+            <ul>
+                <li>Pastikan kamu berada di halaman <b>hasil pencarian</b> atau <b>daftar produk toko</b>.</li>
+                <li>Jangan pindah tab saat proses auto-scroll berjalan agar semua data termuat sempurna.</li>
+                <li>Jika jumlah data kurang dari target, artinya produk di halaman tersebut memang sudah habis.</li>
+            </ul>
+        </details>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
