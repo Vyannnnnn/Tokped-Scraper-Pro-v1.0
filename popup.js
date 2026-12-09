@@ -480,23 +480,50 @@ function exportToExcel(response) {
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet(sheetData);
 
-  // Tombol Sort & Filter hanya aktif di kolom E (Harga), F (Terjual), G (Estimasi Omzet), dan H (Rating)
+  // Metadata kepemilikan workbook
+  wb.Props = {
+    Title: "Tokped Scraper Pro - Market Research Report",
+    Subject: "Marketplace Product Research",
+    Author: "NgodingCuy",
+    Company: "NgodingCuy",
+    Category: "Market Research",
+    Keywords: "Tokopedia, Shopee, Scraper, NgodingCuy",
+    Comments:
+      "Official licensed product. Copyright © 2026 NgodingCuy. All rights reserved.",
+  };
+
+  // Watermark visual pada bagian bawah laporan
+  const watermarkRows = [
+    [""],
+    ["TOKPED SCRAPER PRO"],
+    ["Developed by NgodingCuy"],
+    ["OFFICIAL LICENSED PRODUCT"],
+    ["Copyright © 2026 NgodingCuy. All rights reserved."],
+  ];
+
+  XLSX.utils.sheet_add_aoa(ws, watermarkRows, {
+    origin: `A${sheetData.length + 1}`,
+  });
+
+  // Filter data
   const lastRow = sheetData.length;
   ws["!autofilter"] = { ref: `E6:H${lastRow}` };
 
+  // Lebar kolom
   ws["!cols"] = [
-    { wch: 5 }, // A: No
-    { wch: 45 }, // B: Nama Produk
-    { wch: 18 }, // C: Tipe Listing
-    { wch: 24 }, // D: Posisi Harga
-    { wch: 15 }, // E: Harga (Rp)
-    { wch: 16 }, // F: Terjual (Angka)
-    { wch: 22 }, // G: Estimasi Omzet Min (Rp)
-    { wch: 10 }, // H: Rating
-    { wch: 20 }, // I: Lokasi/Toko
-    { wch: 40 }, // J: Link Produk
+    { wch: 5 },
+    { wch: 45 },
+    { wch: 18 },
+    { wch: 24 },
+    { wch: 15 },
+    { wch: 16 },
+    { wch: 22 },
+    { wch: 10 },
+    { wch: 20 },
+    { wch: 40 },
   ];
 
+  // Masukkan worksheet ke workbook
   XLSX.utils.book_append_sheet(wb, ws, "Hasil Riset");
 
   const prefixFile =
