@@ -3,15 +3,13 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tokped Scraper</title>
     <link rel="stylesheet" href="popup.css">
 </head>
 
 <body>
     <div class="header">
-        <h3>Tokped Scraper</h3>
-        <span class="badge">v1.1 PRO</span>
+        <h3>Marketplace Scraper</h3>
+        <span class="badge">v2.1 PRO</span>
     </div>
 
     <!-- LAYAR AKTIVASI LISENSI -->
@@ -25,8 +23,13 @@
             Lynk.id.</div>
     </div>
 
-    <!-- LAYAR UTAMA SCRAPER (TERKUNCI SEBELUM AKTIVASI) -->
+    <!-- LAYAR UTAMA SCRAPER -->
     <div id="appView" class="hidden">
+        <div class="platforms">
+            <span class="pill-tokped">● Tokopedia</span>
+            <span class="pill-shopee">● Shopee</span>
+        </div>
+
         <div class="control-group">
             <div class="label-title">Target Jumlah Produk:</div>
             <select id="targetCount">
@@ -37,28 +40,23 @@
             </select>
         </div>
 
-        <div class="control-group">
-            <div class="label-title">Format Pemisah Kolom Excel:</div>
-            <select id="delimiter">
-                <option value=";">Titik Koma ( ; ) - Excel Indonesia</option>
-                <option value=",">Koma ( , ) - Google Sheets / Excel US</option>
-            </select>
-        </div>
-
-        <button id="scrapeBtn">Mulai Scrape & Download CSV</button>
-        <div id="status" class="status-text">Buka halaman pencarian atau halaman toko Tokopedia lalu klik tombol di
+        <button id="scrapeBtn">Mulai Scrape & Download Excel (.xlsx)</button>
+        <div id="status" class="status-text">Buka halaman pencarian atau toko di Tokopedia / Shopee lalu klik tombol di
             atas.</div>
 
         <details>
             <summary>Cara Pakai & Troubleshooting</summary>
             <ul>
-                <li>Pastikan kamu berada di halaman <b>hasil pencarian</b> atau <b>daftar produk toko</b>.</li>
-                <li>Jangan pindah tab saat proses auto-scroll berjalan agar semua data termuat sempurna.</li>
-                <li>Jika jumlah data kurang dari target, artinya produk di halaman tersebut memang sudah habis.</li>
+                <li>Khusus <b>Shopee</b>, pastikan kamu sudah login akun Shopee di browser agar hasil pencarian terbuka.
+                </li>
+                <li>Klik ikon panah kecil di baris judul Excel untuk langsung mengurutkan (Sort) Harga, Terjual, Omzet,
+                    atau Rating.</li>
+                <li>Jangan pindah tab saat proses auto-scroll berjalan.</li>
             </ul>
         </details>
     </div>
 
+    <script src="xlsx.full.min.js"></script>
     <script src="popup.js"></script>
 </body>
 

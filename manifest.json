@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Tokped Katalog Scraper Pro",
-  "version": "1.0.0",
-  "description": "Export data produk, harga, dan jumlah terjual dari pencarian Tokopedia ke Excel/CSV dalam 1 klik.",
+  "name": "Marketplace Scraper Pro (Tokped & Shopee)",
+  "version": "2.0.0",
+  "description": "Export data produk, harga, jumlah terjual, dan estimasi omzet dari Tokopedia & Shopee ke Excel dalam 1 klik.",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": [
     "https://script.google.com/*",
